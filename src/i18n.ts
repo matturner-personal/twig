@@ -1,0 +1,48 @@
+import type { Language, LocalizedText } from './types/tree'
+
+export const languageStorageKey = 'twig-language'
+
+export const languages: Language[] = ['en', 'cz']
+
+export const uiText = {
+  en: {
+    tagline: 'one tree at a time',
+    fieldNotes: 'field notes',
+    anotherTree: 'Another tree',
+    currentFieldNote: 'Field note',
+    fieldNote: 'Field note',
+    family: 'Family',
+    habitat: 'Habitat',
+    seasonalClue: 'Seasonal clue',
+    recognitionTips: 'Recognition tips',
+    noTree: 'No tree record could be found.',
+    comingSoonTitle: 'Twig coming soon',
+    comingSoonText:
+      'The field note is ready. The branch illustration is still being pressed.',
+    missingLabels: 'Annotations will appear once this twig illustration is added.',
+    languageToggle: 'Language',
+  },
+  cz: {
+    tagline: 'jeden strom po druhém',
+    fieldNotes: 'poznámek v herbáři',
+    anotherTree: 'Jiný strom',
+    currentFieldNote: 'Poznámka',
+    fieldNote: 'Terénní poznámka',
+    family: 'Čeleď',
+    habitat: 'Stanoviště',
+    seasonalClue: 'Sezónní vodítko',
+    recognitionTips: 'Rozpoznávací znaky',
+    noTree: 'Záznam stromu se nepodařilo najít.',
+    comingSoonTitle: 'Větvička se připravuje',
+    comingSoonText:
+      'Terénní poznámka je hotová. Ilustrace větvičky se ještě lisuje.',
+    missingLabels: 'Popisky se objeví, až bude ilustrace větvičky doplněna.',
+    languageToggle: 'Jazyk',
+  },
+} as const
+
+export const getText = (text: LocalizedText, language: Language) =>
+  text[language] || text.en
+
+export const isLanguage = (value: string | null): value is Language =>
+  value === 'en' || value === 'cz'
