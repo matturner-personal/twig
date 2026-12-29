@@ -8,6 +8,9 @@ export const uiText = {
   en: {
     tagline: 'one tree at a time',
     allTrees: 'All trees',
+    navigation: 'Main navigation',
+    shuffle: 'Shuffle',
+    notes: 'Field notes',
     chooseTree: 'Choose a tree',
     onThePlate: 'On the plate',
     anotherTree: 'Another tree',
@@ -27,6 +30,9 @@ export const uiText = {
   cz: {
     tagline: 'jeden strom po druhém',
     allTrees: 'Všechny stromy',
+    navigation: 'Hlavní navigace',
+    shuffle: 'Náhodně',
+    notes: 'Poznámky',
     chooseTree: 'Vyberte strom',
     onThePlate: 'Na obrázku',
     anotherTree: 'Jiný strom',

@@ -8,8 +8,8 @@ link (for example `/#hazel`).
 
 ## Adding or replacing a plate
 
-Export two WebP files into `public/twigs/`: `name.webp` (1122 × 1402) and
-`name-720.webp` (720 × 900). Use a white background, because the page prints
+Export three WebP files into `public/twigs/`: `name.webp` (1122 × 1402),
+`name-720.webp` (720 × 900) and `name-thumb.webp` (288 × 360). Use a white background, because the page prints
 plates onto its paper with a multiply blend. Give a replacement a new file name,
 since plates are cached by browsers for 30 days.
 

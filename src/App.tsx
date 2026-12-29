@@ -1,9 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { BottomBar } from './components/BottomBar'
 import { LanguageToggle } from './components/LanguageToggle'
 import { MadeByMatFooter } from './components/MadeByMatFooter'
 import { PlateKey } from './components/PlateKey'
 import { ShuffleButton } from './components/ShuffleButton'
 import { TreeInfo } from './components/TreeInfo'
+import { TreeList } from './components/TreeList'
 import { TreePicker } from './components/TreePicker'
 import { TwigStage } from './components/TwigStage'
 import { trees } from './data/trees'
@@ -37,6 +39,10 @@ const getTreeIdFromUrl = () => {
   return trees.some((tree) => tree.id === id) ? id : (trees[0]?.id ?? '')
 }
 
+/** `#trees` is the page of all trees; anything else shows a single tree. */
+const listHash = 'trees'
+const isListUrl = () => window.location.hash.slice(1) === listHash
+
 const shuffle = (ids: string[]) => {
   const result = [...ids]
 
@@ -48,14 +54,27 @@ const shuffle = (ids: string[]) => {
   return result
 }
 
+const showNotes = () => {
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches
+
+  document
+    .querySelector('.plate-key')
+    ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
+}
+
 function App() {
   const [treeId, setTreeId] = useState(getTreeIdFromUrl)
+  const [isListOpen, setIsListOpen] = useState(isListUrl)
   const [language, setLanguage] = useState<Language>(getInitialLanguage)
   // Trees still to come; every tree is shown once before any repeats.
   const [queue, setQueue] = useState(() =>
     shuffle(trees.map((tree) => tree.id).filter((id) => id !== treeId)),
   )
-  const shownTreeId = useRef(treeId)
+  const shownPage = useRef('')
+  const listScroll = useRef(0)
+  const scrollToNotes = useRef(false)
 
   const currentIndex = trees.findIndex((tree) => tree.id === treeId)
   const currentTree = trees[currentIndex] ?? null
@@ -74,12 +93,22 @@ function App() {
 
   useEffect(() => {
     if (currentTree) {
-      document.title = `${getText(currentTree.commonName, language)} · Twig`
+      const title = isListOpen
+        ? uiText[language].allTrees
+        : getText(currentTree.commonName, language)
+
+      document.title = `${title} · Twig`
     }
-  }, [currentTree, language])
+  }, [currentTree, isListOpen, language])
 
   useEffect(() => {
     const handleHashChange = () => {
+      setIsListOpen(isListUrl())
+
+      if (isListUrl()) {
+        return
+      }
+
       const id = getTreeIdFromUrl()
 
       setTreeId(id)
@@ -97,13 +126,35 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
-  // A new tree starts at its name, not wherever the last page was scrolled to.
+  // A tree opens at its name. The list opens where it was left.
   useLayoutEffect(() => {
-    if (shownTreeId.current !== treeId) {
-      shownTreeId.current = treeId
-      window.scrollTo(0, 0)
+    const page = isListOpen ? listHash : treeId
+
+    if (shownPage.current && shownPage.current !== page) {
+      window.scrollTo(0, isListOpen ? listScroll.current : 0)
     }
-  }, [treeId])
+
+    shownPage.current = page
+
+    if (scrollToNotes.current && !isListOpen) {
+      scrollToNotes.current = false
+      showNotes()
+    }
+  }, [isListOpen, treeId])
+
+  useEffect(() => {
+    if (!isListOpen) {
+      return
+    }
+
+    const rememberScroll = () => {
+      listScroll.current = window.scrollY
+    }
+
+    window.addEventListener('scroll', rememberScroll, { passive: true })
+
+    return () => window.removeEventListener('scroll', rememberScroll)
+  }, [isListOpen])
 
   if (!currentTree) {
     return (
@@ -116,6 +167,15 @@ function App() {
 
   const openTree = (id: string) => {
     window.location.hash = id
+  }
+
+  const openNotes = () => {
+    if (isListOpen) {
+      scrollToNotes.current = true
+      openTree(treeId)
+    } else {
+      showNotes()
+    }
   }
 
   return (
@@ -136,40 +196,52 @@ function App() {
         </div>
       </header>
 
-      <main className="twig-layout">
-        <section className="tree-heading" aria-labelledby="tree-title">
-          <h1 id="tree-title">{getText(currentTree.commonName, language)}</h1>
-          <p className="latin-name">
-            <i lang="la">{currentTree.latinName}</i>
-          </p>
-        </section>
+      {isListOpen ? (
+        <TreeList trees={trees} language={language} />
+      ) : (
+        <main className="twig-layout">
+          <section className="tree-heading" aria-labelledby="tree-title">
+            <h1 id="tree-title">{getText(currentTree.commonName, language)}</h1>
+            <p className="latin-name">
+              <i lang="la">{currentTree.latinName}</i>
+            </p>
+          </section>
 
-        <section className="stage-column" aria-labelledby="tree-title">
-          <TwigStage
-            key={currentTree.id}
-            tree={currentTree}
-            language={language}
-            onReady={() => nextTree && preloadPlate(nextTree)}
-          />
-        </section>
+          <section className="stage-column" aria-labelledby="tree-title">
+            <TwigStage
+              key={currentTree.id}
+              tree={currentTree}
+              language={language}
+              onReady={() => nextTree && preloadPlate(nextTree)}
+            />
+          </section>
 
-        <PlateKey tree={currentTree} language={language} />
+          <PlateKey tree={currentTree} language={language} />
 
-        <TreeInfo tree={currentTree} language={language} />
+          <TreeInfo tree={currentTree} language={language} />
 
-        <div className="stage-actions">
-          <ShuffleButton
-            label={labels.anotherTree}
-            onShuffle={() => nextTree && openTree(nextTree.id)}
-            disabled={!nextTree}
-          />
-          <span>
-            {labels.currentFieldNote} {currentIndex + 1} / {trees.length}
-          </span>
-        </div>
-      </main>
+          <div className="stage-actions">
+            <ShuffleButton
+              label={labels.anotherTree}
+              onShuffle={() => nextTree && openTree(nextTree.id)}
+              disabled={!nextTree}
+            />
+            <span>
+              {labels.currentFieldNote} {currentIndex + 1} / {trees.length}
+            </span>
+          </div>
+        </main>
+      )}
 
       <MadeByMatFooter language={language} />
+
+      <BottomBar
+        language={language}
+        isListOpen={isListOpen}
+        onOpenList={() => openTree(listHash)}
+        onShuffle={() => nextTree && openTree(nextTree.id)}
+        onOpenNotes={openNotes}
+      />
     </div>
   )
 }

@@ -8,6 +8,9 @@ export const plateSizes = '(min-width: 980px) 700px, 100vw'
 export const getPlateSrcSet = (image: string) =>
   `${image.replace(/\.webp$/, '-720.webp')} 720w, ${image} ${plateWidth}w`
 
+export const getThumbnail = (image: string) =>
+  image.replace(/\.webp$/, '-thumb.webp')
+
 /** Fetches a plate ahead of time so moving to that tree feels instant. */
 export const preloadPlate = (tree: Tree) => {
   if (!tree.imageReady) {

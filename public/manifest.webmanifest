@@ -2,7 +2,7 @@
   "name": "Twig",
   "short_name": "Twig",
   "start_url": "/",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#faf6ed",
   "theme_color": "#faf6ed",
   "icons": [
