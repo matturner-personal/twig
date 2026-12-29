@@ -14,8 +14,6 @@ const part = (
   y: number,
   labelX: number,
   labelY: number,
-  mobileLabelX?: number,
-  mobileLabelY?: number,
 ): TreePart => ({
   id,
   label,
@@ -24,8 +22,6 @@ const part = (
   y,
   labelX,
   labelY,
-  mobileLabelX,
-  mobileLabelY,
 })
 
 const readyTree = (tree: ReadyTreeInput): Tree => ({
@@ -46,7 +42,7 @@ export const trees: Tree[] = [
     commonName: t('English Oak', 'Dub letní'),
     latinName: 'Quercus robur',
     family: t('Fagaceae', 'bukovité'),
-    image: '/twigs/english-oak.png',
+    image: '/twigs/english-oak.webp',
     shortDescription: t(
       'A broad, ancient-feeling oak recognised by rounded lobed leaves, clustered twig buds, rugged bark, and acorns held in small scaly cups.',
       'Mohutný, starobylý dub poznáte podle zaobleně laločnatých listů, shluků pupenů na koncích větviček, rozbrázděné borky a žaludů v malých číškovitých cupulích.',
@@ -65,16 +61,15 @@ export const trees: Tree[] = [
       t('Small buds clustered near the tips of twigs', 'Drobné pupeny nahloučené u konců větviček'),
     ],
     parts: [
-      part('leaf', t('Leaf', 'List'), t('Rounded lobes and a very short stalk.', 'Zaoblené laloky a velmi krátká stopka.'), 65, 20, 51, 17, 70, 22),
-      part('acorn', t('Acorn', 'Žalud'), t('Acorns sit in small scaly cups.', 'Žaludy sedí v malých šupinatých číškách.'), 75, 51, 91, 49, 66, 54),
-      part('bud', t('Bud', 'Pupen'), t('Small buds cluster near the twig tip.', 'Drobné pupeny se shlukují u konce větvičky.'), 39, 24, 20, 22, 16, 29),
-      part('bark', t('Bark', 'Borka'), t('Old bark is grey-brown and deeply ridged.', 'Stará borka je šedohnědá a hluboce brázditá.'), 84, 88, 67, 80, 58, 84),
-      part('catkin', t('Catkin', 'Jehněda'), t('Spring flowers can hang as catkins.', 'Jarní květy mohou viset v jehnědách.'), 53, 39, 42, 39, 58, 39),
-      part('seed-section', t('Seed section', 'Řez semenem'), t('A cut acorn shows the seed inside.', 'Rozříznutý žalud ukazuje semeno uvnitř.'), 64, 88, 36, 88, 28, 84),
+      part('leaf', t('Leaf', 'List'), t('Rounded lobes and a very short stalk.', 'Zaoblené laloky a velmi krátká stopka.'), 65, 18, 88, 9),
+      part('acorn', t('Acorn', 'Žalud'), t('Acorns sit in small scaly cups.', 'Žaludy sedí v malých šupinatých číškách.'), 79, 51, 90, 44),
+      part('bud', t('Bud', 'Pupen'), t('Small buds cluster near the twig tip.', 'Drobné pupeny se shlukují u konce větvičky.'), 39, 23, 21, 12),
+      part('bark', t('Bark', 'Borka'), t('Old bark is grey-brown and deeply ridged.', 'Stará borka je šedohnědá a hluboce brázditá.'), 84, 87, 87, 77.5),
+      part('seed-section', t('Seed section', 'Řez semenem'), t('A cut acorn shows the seed inside.', 'Rozříznutý žalud ukazuje semeno uvnitř.'), 66, 87, 49, 96),
     ],
     altText: t(
-      'Botanical illustration of English Oak branch showing leaves, buds, bark, catkins, acorns and seed details.',
-      'Botanická ilustrace dubu letního s listy, pupeny, borkou, jehnědami, žaludy a řezem semenem.',
+      'Botanical illustration of English Oak branch showing leaves, buds, bark, acorns and a cut seed.',
+      'Botanická ilustrace dubu letního s listy, pupeny, borkou, žaludy a řezem semenem.',
     ),
   }),
   readyTree({
@@ -82,7 +77,7 @@ export const trees: Tree[] = [
     commonName: t('Silver Birch', 'Bříza bělokorá'),
     latinName: 'Betula pendula',
     family: t('Betulaceae', 'břízovité'),
-    image: '/twigs/silver-birch.png',
+    image: '/twigs/silver-birch.webp',
     shortDescription: t(
       'A light, graceful tree with papery pale bark, fine drooping twigs, and small triangular leaves.',
       'Lehký, půvabný strom s papírově světlou kůrou, jemnými převislými větvičkami a drobnými trojúhelníkovitými listy.',
@@ -101,10 +96,10 @@ export const trees: Tree[] = [
       t('Small triangular leaves with toothed edges', 'Drobné trojúhelníkovité listy s pilovitým okrajem'),
     ],
     parts: [
-      part('leaf', t('Leaf', 'List'), t('Small triangular leaf with toothed edge.', 'Drobný trojúhelníkovitý list s pilovitým okrajem.'), 62, 27, 73, 24, 68, 24),
-      part('catkin', t('Catkin', 'Jehněda'), t('Slender catkins hang from fine twigs.', 'Štíhlé jehnědy visí z jemných větviček.'), 43, 34, 25, 34, 15, 35),
-      part('bud', t('Bud', 'Pupen'), t('Tiny pointed buds sit along the twig.', 'Drobné špičaté pupeny sedí podél větvičky.'), 48, 51, 57, 50, 55, 48),
-      part('bark', t('Bark', 'Kůra'), t('Pale papery bark with dark marks.', 'Světlá papírová kůra s tmavými značkami.'), 78, 84, 62, 82, 56, 82),
+      part('leaf', t('Leaf', 'List'), t('Small triangular leaf with toothed edge.', 'Drobný trojúhelníkovitý list s pilovitým okrajem.'), 25, 34, 13, 23),
+      part('catkin', t('Catkin', 'Jehněda'), t('Slender catkins hang from fine twigs.', 'Štíhlé jehnědy visí z jemných větviček.'), 71, 57, 88, 67),
+      part('bud', t('Bud', 'Pupen'), t('Tiny pointed buds sit along the twig.', 'Drobné špičaté pupeny sedí podél větvičky.'), 43, 20.5, 26, 10),
+      part('bark', t('Bark', 'Kůra'), t('Pale papery bark with dark marks.', 'Světlá papírová kůra s tmavými značkami.'), 81, 84, 61, 94),
     ],
   }),
   readyTree({
@@ -112,7 +107,7 @@ export const trees: Tree[] = [
     commonName: t('Common Beech', 'Buk lesní'),
     latinName: 'Fagus sylvatica',
     family: t('Fagaceae', 'bukovité'),
-    image: '/twigs/common-beech.png',
+    image: '/twigs/common-beech.webp',
     shortDescription: t(
       'A smooth-barked woodland tree with glossy oval leaves and a dense, shade-casting canopy.',
       'Lesní strom s hladkou šedou kůrou, lesklými oválnými listy a hustou korunou vrhající hluboký stín.',
@@ -131,10 +126,10 @@ export const trees: Tree[] = [
       t('Long pointed copper-brown winter buds', 'Dlouhé špičaté měděně hnědé zimní pupeny'),
     ],
     parts: [
-      part('leaf', t('Leaf', 'List'), t('Oval leaf with a soft wavy edge.', 'Oválný list s jemně zvlněným okrajem.'), 63, 28, 74, 24, 68, 24),
-      part('bud', t('Bud', 'Pupen'), t('Long narrow buds are very distinctive.', 'Dlouhé úzké pupeny jsou velmi nápadné.'), 43, 35, 25, 34, 16, 36),
-      part('beech-mast', t('Beech mast', 'Bukvice'), t('Triangular nuts sit in a prickly husk.', 'Trojboké oříšky sedí v ostnité číšce.'), 70, 58, 79, 58, 64, 60),
-      part('bark', t('Bark', 'Kůra'), t('Smooth grey bark, even on old trees.', 'Hladká šedá kůra i na starších stromech.'), 82, 84, 65, 82, 58, 82),
+      part('leaf', t('Leaf', 'List'), t('Oval leaf with a soft wavy edge.', 'Oválný list s jemně zvlněným okrajem.'), 76, 23, 90, 11),
+      part('bud', t('Bud', 'Pupen'), t('Long narrow buds are very distinctive.', 'Dlouhé úzké pupeny jsou velmi nápadné.'), 47, 16, 30, 9),
+      part('beech-mast', t('Beech mast', 'Bukvice'), t('Triangular nuts sit in a prickly husk.', 'Trojboké oříšky sedí v ostnité číšce.'), 69, 50, 91, 40),
+      part('bark', t('Bark', 'Kůra'), t('Smooth grey bark, even on old trees.', 'Hladká šedá kůra i na starších stromech.'), 84, 87, 90, 78),
     ],
   }),
   readyTree({
@@ -142,7 +137,7 @@ export const trees: Tree[] = [
     commonName: t('Horse Chestnut', 'Jírovec maďal'),
     latinName: 'Aesculus hippocastanum',
     family: t('Sapindaceae', 'mýdelníkovité'),
-    image: '/twigs/horse-chestnut.png',
+    image: '/twigs/horse-chestnut.webp',
     shortDescription: t(
       'A large parkland tree with sticky winter buds, hand-shaped leaves, spring candles, and glossy conkers.',
       'Velký parkový strom s lepkavými zimními pupeny, dlanitými listy, jarními svícemi květů a lesklými kaštany.',
@@ -161,10 +156,10 @@ export const trees: Tree[] = [
       t('Glossy conkers inside green spiny cases', 'Lesklé kaštany v zelených ostnitých obalech'),
     ],
     parts: [
-      part('palmate-leaf', t('Palmate leaf', 'Dlanitý list'), t('Leaflets spread like fingers from one point.', 'Lístky se rozbíhají z jednoho bodu jako prsty.'), 61, 27, 72, 24, 66, 24),
-      part('bud', t('Bud', 'Pupen'), t('Large brown buds are sticky in winter.', 'Velké hnědé pupeny jsou v zimě lepkavé.'), 42, 37, 24, 36, 15, 38),
-      part('flower-cluster', t('Flower cluster', 'Květenství'), t('Upright spring candles of white flowers.', 'Vzpřímené jarní svíce bílých květů.'), 54, 52, 64, 50, 58, 51),
-      part('conker-fruit-case', t('Conker / fruit case', 'Kaštan / obal'), t('Glossy seed inside a spiny case.', 'Lesklé semeno v ostnitém obalu.'), 73, 63, 82, 62, 64, 64),
+      part('palmate-leaf', t('Palmate leaf', 'Dlanitý list'), t('Leaflets spread like fingers from one point.', 'Lístky se rozbíhají z jednoho bodu jako prsty.'), 23, 29, 15, 12),
+      part('bud', t('Bud', 'Pupen'), t('Large brown buds are sticky in winter.', 'Velké hnědé pupeny jsou v zimě lepkavé.'), 67, 74.5, 51, 88),
+      part('flower-cluster', t('Flower cluster', 'Květenství'), t('Upright spring candles of white flowers.', 'Vzpřímené jarní svíce bílých květů.'), 72, 22, 55, 6),
+      part('conker-fruit-case', t('Conker / fruit case', 'Kaštan / obal'), t('Glossy seed inside a spiny case.', 'Lesklé semeno v ostnitém obalu.'), 81, 60, 89, 46),
     ],
   }),
   readyTree({
@@ -172,7 +167,7 @@ export const trees: Tree[] = [
     commonName: t('London Plane', 'Platan javorolistý'),
     latinName: 'Platanus × acerifolia',
     family: t('Platanaceae', 'platanovité'),
-    image: '/twigs/london-plane.png',
+    image: '/twigs/london-plane.webp',
     shortDescription: t(
       'A resilient city tree with flaking camouflage bark, broad maple-like leaves, and hanging seed balls.',
       'Odolný městský strom s odlupující se maskovací borkou, širokými javorovitými listy a visícími kulovitými plodenstvími.',
@@ -191,10 +186,10 @@ export const trees: Tree[] = [
       t('Spherical seed balls on long stalks', 'Kulovitá plodenství na dlouhých stopkách'),
     ],
     parts: [
-      part('leaf', t('Leaf', 'List'), t('Broad lobes with a maple-like outline.', 'Široké laloky s javorovitým obrysem.'), 63, 27, 73, 24, 68, 24),
-      part('seed-ball', t('Seed ball', 'Plodenství'), t('Round seed balls hang on long stalks.', 'Kulatá plodenství visí na dlouhých stopkách.'), 72, 56, 81, 55, 64, 57),
-      part('bud', t('Bud', 'Pupen'), t('Buds sit along the twig near leaf bases.', 'Pupeny sedí podél větvičky u bází listů.'), 45, 38, 27, 37, 18, 39),
-      part('mottled-bark', t('Mottled bark', 'Skvrnitá borka'), t('Flaking bark forms a camouflage pattern.', 'Odlupující se borka tvoří maskovací kresbu.'), 82, 84, 62, 82, 56, 82),
+      part('leaf', t('Leaf', 'List'), t('Broad lobes with a maple-like outline.', 'Široké laloky s javorovitým obrysem.'), 40, 18, 12, 8),
+      part('seed-ball', t('Seed ball', 'Plodenství'), t('Round seed balls hang on long stalks.', 'Kulatá plodenství visí na dlouhých stopkách.'), 52, 70.5, 59, 87),
+      part('bud', t('Bud', 'Pupen'), t('Buds sit along the twig near leaf bases.', 'Pupeny sedí podél větvičky u bází listů.'), 65, 50, 88, 56),
+      part('mottled-bark', t('Mottled bark', 'Skvrnitá borka'), t('Flaking bark forms a camouflage pattern.', 'Odlupující se borka tvoří maskovací kresbu.'), 77, 78, 90, 67),
     ],
   }),
   readyTree({
@@ -202,7 +197,7 @@ export const trees: Tree[] = [
     commonName: t('Sycamore Maple', 'Javor klen'),
     latinName: 'Acer pseudoplatanus',
     family: t('Sapindaceae', 'mýdelníkovité'),
-    image: '/twigs/sycamore-maple.png',
+    image: '/twigs/sycamore-maple.webp',
     shortDescription: t(
       'A robust maple with broad five-lobed leaves, paired winged seeds, and green flower clusters.',
       'Statný javor se širokými pětilaločnými listy, párovými křídlatými nažkami a zelenavými květenstvími.',
@@ -221,10 +216,10 @@ export const trees: Tree[] = [
       t('Greenish dangling spring flower clusters', 'Zelenavá převislá jarní květenství'),
     ],
     parts: [
-      part('leaf', t('Leaf', 'List'), t('Large five-lobed leaf with coarse teeth.', 'Velký pětilaločný list s hrubými zuby.'), 63, 27, 73, 24, 68, 24),
-      part('winged-seed', t('Winged seed', 'Křídlatá nažka'), t('Paired wings carry the seed away.', 'Párová křídla odnášejí semeno od stromu.'), 71, 57, 80, 56, 62, 58),
-      part('bud', t('Bud', 'Pupen'), t('Green buds sit in opposite pairs.', 'Zelené pupeny sedí v protistojných párech.'), 43, 36, 25, 35, 16, 37),
-      part('flower-cluster', t('Flower cluster', 'Květenství'), t('Greenish flowers hang in loose clusters.', 'Zelenavé květy visí v řídkých hroznech.'), 54, 48, 64, 47, 58, 48),
+      part('leaf', t('Leaf', 'List'), t('Large five-lobed leaf with coarse teeth.', 'Velký pětilaločný list s hrubými zuby.'), 34, 25, 12, 9),
+      part('winged-seed', t('Winged seed', 'Křídlatá nažka'), t('Paired wings carry the seed away.', 'Párová křídla odnášejí semeno od stromu.'), 42, 78, 55, 92),
+      part('bud', t('Bud', 'Pupen'), t('Green buds sit in opposite pairs.', 'Zelené pupeny sedí v protistojných párech.'), 29, 54, 12, 47),
+      part('flower-cluster', t('Flower cluster', 'Květenství'), t('Greenish flowers hang in loose clusters.', 'Zelenavé květy visí v řídkých hroznech.'), 51, 41, 64, 10),
     ],
   }),
   readyTree({
@@ -232,7 +227,7 @@ export const trees: Tree[] = [
     commonName: t('Field Maple', 'Javor babyka'),
     latinName: 'Acer campestre',
     family: t('Sapindaceae', 'mýdelníkovité'),
-    image: '/twigs/field-maple.png',
+    image: '/twigs/field-maple.webp',
     shortDescription: t(
       'A modest native maple with small rounded lobes, corky twigs, and golden autumn colour.',
       'Nenápadný domácí javor s menšími zaoblenými laloky, korkovitými větvičkami a zlatým podzimním zbarvením.',
@@ -251,10 +246,10 @@ export const trees: Tree[] = [
       t('Older twigs may show corky ridges', 'Starší větvičky mohou mít korkovité lišty'),
     ],
     parts: [
-      part('leaf', t('Leaf', 'List'), t('Small rounded lobes, softer than sycamore.', 'Menší zaoblené laloky, jemnější než u klenu.'), 62, 28, 72, 25, 67, 25),
-      part('winged-seed', t('Winged seed', 'Křídlatá nažka'), t('Seed wings are often held wide and flat.', 'Křídla nažek bývají široce rozevřená.'), 71, 56, 80, 55, 62, 57),
-      part('bud', t('Bud', 'Pupen'), t('Small buds sit opposite along the twig.', 'Drobné pupeny sedí vstřícně podél větvičky.'), 44, 37, 26, 36, 17, 38),
-      part('corky-bark', t('Corky bark', 'Korkovitá borka'), t('Older twigs can develop corky ridges.', 'Starší větvičky mohou tvořit korkovité lišty.'), 80, 84, 62, 82, 56, 82),
+      part('leaf', t('Leaf', 'List'), t('Small rounded lobes, softer than sycamore.', 'Menší zaoblené laloky, jemnější než u klenu.'), 53, 16, 79, 7),
+      part('winged-seed', t('Winged seed', 'Křídlatá nažka'), t('Seed wings are often held wide and flat.', 'Křídla nažek bývají široce rozevřená.'), 36, 55, 16, 46),
+      part('bud', t('Bud', 'Pupen'), t('Small buds sit opposite along the twig.', 'Drobné pupeny sedí vstřícně podél větvičky.'), 70, 53, 88, 60),
+      part('corky-bark', t('Corky bark', 'Korkovitá borka'), t('Older twigs can develop corky ridges.', 'Starší větvičky mohou tvořit korkovité lišty.'), 82, 74, 72, 88),
     ],
   }),
   readyTree({
@@ -262,7 +257,7 @@ export const trees: Tree[] = [
     commonName: t('Rowan', 'Jeřáb ptačí'),
     latinName: 'Sorbus aucuparia',
     family: t('Rosaceae', 'růžovité'),
-    image: '/twigs/rowan.png',
+    image: '/twigs/rowan.webp',
     shortDescription: t(
       'A slender tree with feathered leaves, creamy spring blossom, and bright red berry clusters.',
       'Štíhlý strom se zpeřenými listy, krémovým jarním květenstvím a nápadnými červenými plody.',
@@ -281,10 +276,10 @@ export const trees: Tree[] = [
       t('Bright red berries in bunches', 'Jasně červené plody ve shlucích'),
     ],
     parts: [
-      part('compound-leaf', t('Compound leaf', 'Zpeřený list'), t('Many narrow leaflets on one stalk.', 'Mnoho úzkých lístků na jedné ose.'), 61, 29, 72, 26, 66, 26),
-      part('berries-flowers', t('Berries / flowers', 'Plody / květy'), t('Cream flowers become red berry clusters.', 'Krémové květy se mění v červené plody.'), 72, 55, 81, 54, 63, 56),
-      part('bud', t('Bud', 'Pupen'), t('Dark buds are often slightly hairy.', 'Tmavé pupeny bývají lehce chlupaté.'), 43, 36, 25, 35, 16, 37),
-      part('bark', t('Bark', 'Kůra'), t('Young bark is smooth and grey.', 'Mladá kůra je hladká a šedá.'), 82, 84, 64, 82, 56, 82),
+      part('compound-leaf', t('Compound leaf', 'Zpeřený list'), t('Many narrow leaflets on one stalk.', 'Mnoho úzkých lístků na jedné ose.'), 74, 35, 89, 41),
+      part('berries-flowers', t('Berries / flowers', 'Plody / květy'), t('Cream flowers become red berry clusters.', 'Krémové květy se mění v červené plody.'), 69, 62, 90, 71),
+      part('bud', t('Bud', 'Pupen'), t('Dark buds are often slightly hairy.', 'Tmavé pupeny bývají lehce chlupaté.'), 24, 49, 11, 43),
+      part('bark', t('Bark', 'Kůra'), t('Young bark is smooth and grey.', 'Mladá kůra je hladká a šedá.'), 12.5, 80.5, 30, 92),
     ],
   }),
   readyTree({
@@ -292,7 +287,7 @@ export const trees: Tree[] = [
     commonName: t('Hawthorn', 'Hloh jednosemenný'),
     latinName: 'Crataegus monogyna',
     family: t('Rosaceae', 'růžovité'),
-    image: '/twigs/hawthorn.png',
+    image: '/twigs/hawthorn.webp',
     shortDescription: t(
       'A thorny hedgerow tree with small lobed leaves, white blossom, and deep red haws.',
       'Trnitý strom živých plotů s drobnými laločnatými listy, bílými květy a tmavě červenými hložinkami.',
@@ -311,10 +306,10 @@ export const trees: Tree[] = [
       t('White flowers followed by red haws', 'Bílé květy následované červenými hložinkami'),
     ],
     parts: [
-      part('lobed-leaf', t('Lobed leaf', 'Laločnatý list'), t('Small leaves with deep rounded lobes.', 'Drobné listy s hlubokými zaoblenými laloky.'), 62, 29, 72, 26, 67, 26),
-      part('thorn', t('Thorn', 'Trn'), t('Sharp thorns protect the dark twigs.', 'Ostré trny chrání tmavé větvičky.'), 43, 42, 25, 41, 16, 43),
-      part('flower-haw', t('Flower / haw', 'Květ / hložinka'), t('White blossom becomes red haws.', 'Bílé květy se mění v červené hložinky.'), 72, 56, 81, 55, 62, 57),
-      part('bud', t('Bud', 'Pupen'), t('Small buds sit near leaves and thorns.', 'Drobné pupeny sedí u listů a trnů.'), 47, 35, 55, 34, 54, 36),
+      part('lobed-leaf', t('Lobed leaf', 'Laločnatý list'), t('Small leaves with deep rounded lobes.', 'Drobné listy s hlubokými zaoblenými laloky.'), 32, 27, 15, 17),
+      part('thorn', t('Thorn', 'Trn'), t('Sharp thorns protect the dark twigs.', 'Ostré trny chrání tmavé větvičky.'), 30, 45.5, 14, 38),
+      part('flower-haw', t('Flower / haw', 'Květ / hložinka'), t('White blossom becomes red haws.', 'Bílé květy se mění v červené hložinky.'), 64, 65, 88, 74),
+      part('bud', t('Bud', 'Pupen'), t('Small buds sit near leaves and thorns.', 'Drobné pupeny sedí u listů a trnů.'), 25, 54, 11, 66),
     ],
   }),
   readyTree({
@@ -322,7 +317,7 @@ export const trees: Tree[] = [
     commonName: t('Elder', 'Bez černý'),
     latinName: 'Sambucus nigra',
     family: t('Adoxaceae', 'pižmovkovité'),
-    image: '/twigs/elder.png',
+    image: '/twigs/elder.webp',
     shortDescription: t(
       'A fast-growing shrubby tree with soft pithy stems, frothy elderflowers, and dark berry clusters.',
       'Rychle rostoucí keřovitý strom s měkkými dřeňovými větvemi, pěnovitými květy a tmavými plodenstvími.',
@@ -341,10 +336,10 @@ export const trees: Tree[] = [
       t('Flat elderflower heads and dark berries', 'Plochá květenství a tmavé plody'),
     ],
     parts: [
-      part('compound-leaf', t('Compound leaf', 'Složený list'), t('Opposite leaves divided into leaflets.', 'Vstřícné listy složené z několika lístků.'), 62, 29, 72, 26, 66, 26),
-      part('flower-berry-cluster', t('Flower / berry cluster', 'Květy / plody'), t('Flat flowers become dark berry clusters.', 'Plochá květenství se mění v tmavé plody.'), 72, 55, 81, 54, 62, 56),
-      part('pith-branch', t('Pith / branch', 'Dřeň / větev'), t('Young stems have soft pale pith.', 'Mladé větve mají měkkou světlou dřeň.'), 48, 48, 58, 48, 56, 48),
-      part('bark', t('Bark', 'Borka'), t('Older bark becomes corky and ridged.', 'Starší borka korkovatí a rýhuje se.'), 82, 84, 63, 82, 56, 82),
+      part('compound-leaf', t('Compound leaf', 'Složený list'), t('Opposite leaves divided into leaflets.', 'Vstřícné listy složené z několika lístků.'), 22.5, 33, 13, 11),
+      part('flower-berry-cluster', t('Flower / berry cluster', 'Květy / plody'), t('Flat flowers become dark berry clusters.', 'Plochá květenství se mění v tmavé plody.'), 50, 72, 14, 60),
+      part('pith-branch', t('Pith / branch', 'Dřeň / větev'), t('Young stems have soft pale pith.', 'Mladé větve mají měkkou světlou dřeň.'), 79.5, 81.5, 62, 94),
+      part('bark', t('Bark', 'Borka'), t('Older bark becomes corky and ridged.', 'Starší borka korkovatí a rýhuje se.'), 81, 65, 90, 54),
     ],
   }),
   readyTree({
@@ -352,7 +347,7 @@ export const trees: Tree[] = [
     commonName: t('Goat Willow', 'Vrba jíva'),
     latinName: 'Salix caprea',
     family: t('Salicaceae', 'vrbovité'),
-    image: '/twigs/goat-willow.png',
+    image: '/twigs/goat-willow.webp',
     shortDescription: t(
       'A broad-leaved willow known for soft spring catkins and rounded leaves with grey undersides.',
       'Širokolistá vrba známá měkkými jarními jehnědami a oválnými listy se šedavou spodní stranou.',
@@ -371,10 +366,10 @@ export const trees: Tree[] = [
       t('Stout twigs compared with many willows', 'Silnější větvičky než u mnoha jiných vrb'),
     ],
     parts: [
-      part('leaf', t('Leaf', 'List'), t('Broad oval leaf with a pale underside.', 'Široce oválný list se světlou spodní stranou.'), 62, 29, 72, 26, 66, 26),
-      part('catkin', t('Catkin', 'Jehněda'), t('Soft silver catkins open in spring.', 'Měkké stříbřité jehnědy se otevírají na jaře.'), 43, 36, 25, 35, 16, 37),
-      part('bud', t('Bud', 'Pupen'), t('Rounded buds sit on stout twigs.', 'Zaoblené pupeny sedí na silnějších větvičkách.'), 50, 49, 60, 48, 58, 48),
-      part('bark', t('Bark', 'Borka'), t('Older bark becomes grey-brown and fissured.', 'Starší borka šedohnědne a rozpraskává.'), 82, 84, 63, 82, 56, 82),
+      part('leaf', t('Leaf', 'List'), t('Broad oval leaf with a pale underside.', 'Široce oválný list se světlou spodní stranou.'), 37, 20, 17, 8),
+      part('catkin', t('Catkin', 'Jehněda'), t('Soft silver catkins open in spring.', 'Měkké stříbřité jehnědy se otevírají na jaře.'), 55, 18, 77, 8),
+      part('bud', t('Bud', 'Pupen'), t('Rounded buds sit on stout twigs.', 'Zaoblené pupeny sedí na silnějších větvičkách.'), 48, 51, 20, 49),
+      part('bark', t('Bark', 'Borka'), t('Older bark becomes grey-brown and fissured.', 'Starší borka šedohnědne a rozpraskává.'), 20.5, 81, 38, 91),
     ],
   }),
   readyTree({
@@ -382,7 +377,7 @@ export const trees: Tree[] = [
     commonName: t('Hazel', 'Líska obecná'),
     latinName: 'Corylus avellana',
     family: t('Betulaceae', 'břízovité'),
-    image: '/twigs/hazel.png',
+    image: '/twigs/hazel.webp',
     shortDescription: t(
       'A coppice and hedgerow tree with rounded hairy leaves, long yellow catkins, and edible nuts.',
       'Stromek pařezin a živých plotů s okrouhlými chlupatými listy, dlouhými žlutými jehnědami a jedlými oříšky.',
@@ -401,10 +396,10 @@ export const trees: Tree[] = [
       t('Hazelnuts held in leafy husks', 'Lískové oříšky v listnatých obalech'),
     ],
     parts: [
-      part('leaf', t('Leaf', 'List'), t('Rounded hairy leaf, often heart-shaped.', 'Okrouhlý chlupatý list, často srdčitý.'), 62, 29, 72, 26, 66, 26),
-      part('catkin', t('Catkin', 'Jehněda'), t('Long yellow catkins hang before leaf burst.', 'Dlouhé žluté jehnědy visí před rašením listů.'), 43, 36, 25, 35, 16, 37),
-      part('hazelnut', t('Hazelnut', 'Oříšek'), t('Nuts sit inside leafy husks.', 'Oříšky sedí v listnatých obalech.'), 72, 57, 81, 56, 62, 58),
-      part('bud', t('Bud', 'Pupen'), t('Small rounded buds form along the twig.', 'Drobné zaoblené pupeny vyrůstají podél větvičky.'), 49, 48, 58, 48, 56, 48),
+      part('leaf', t('Leaf', 'List'), t('Rounded hairy leaf, often heart-shaped.', 'Okrouhlý chlupatý list, často srdčitý.'), 74, 33, 89, 14),
+      part('catkin', t('Catkin', 'Jehněda'), t('Long yellow catkins hang before leaf burst.', 'Dlouhé žluté jehnědy visí před rašením listů.'), 21, 28, 12, 7),
+      part('hazelnut', t('Hazelnut', 'Oříšek'), t('Nuts sit inside leafy husks.', 'Oříšky sedí v listnatých obalech.'), 48, 73, 57, 93),
+      part('bud', t('Bud', 'Pupen'), t('Small rounded buds form along the twig.', 'Drobné zaoblené pupeny vyrůstají podél větvičky.'), 56, 43, 85, 54),
     ],
   }),
   readyTree({
@@ -412,7 +407,7 @@ export const trees: Tree[] = [
     commonName: t('Ash', 'Jasan ztepilý'),
     latinName: 'Fraxinus excelsior',
     family: t('Oleaceae', 'olivovníkovité'),
-    image: '/twigs/ash.png',
+    image: '/twigs/ash.webp',
     shortDescription: t(
       'A tall, airy tree with black buds, opposite twigs, and leaves divided into neat leaflets.',
       'Vysoký vzdušný strom s černými pupeny, vstřícnými větvemi a listy rozdělenými do pravidelných lístků.',
@@ -431,11 +426,11 @@ export const trees: Tree[] = [
       t('Feathered leaves with many leaflets', 'Zpeřené listy s mnoha lístky'),
     ],
     parts: [
-      part('black-bud', t('Black bud', 'Černý pupen'), t('Matte black buds are the winter clue.', 'Matně černé pupeny jsou zimním znakem.'), 43, 34, 25, 33, 16, 35),
-      part('compound-leaf', t('Compound leaf', 'Zpeřený list'), t('Neat leaflets line a central stalk.', 'Pravidelné lístky lemují střední osu.'), 63, 28, 73, 25, 67, 25),
-      part('winged-keys', t('Winged keys', 'Křídlaté nažky'), t('Bunches of winged seeds hang from twigs.', 'Trsy křídlatých nažek visí z větviček.'), 71, 56, 81, 55, 62, 57),
-      part('opposite-branching', t('Opposite branching', 'Vstřícné větvení'), t('Buds and shoots sit in opposite pairs.', 'Pupeny a výhony sedí ve vstřícných párech.'), 51, 47, 60, 46, 58, 46),
-      part('bark', t('Bark', 'Borka'), t('Mature bark is pale grey and ridged.', 'Dospělá borka je světle šedá a rýhovaná.'), 82, 84, 63, 82, 56, 82),
+      part('black-bud', t('Black bud', 'Černý pupen'), t('Matte black buds are the winter clue.', 'Matně černé pupeny jsou zimním znakem.'), 62, 12, 85, 8),
+      part('compound-leaf', t('Compound leaf', 'Zpeřený list'), t('Neat leaflets line a central stalk.', 'Pravidelné lístky lemují střední osu.'), 26, 26, 14, 11),
+      part('winged-keys', t('Winged keys', 'Křídlaté nažky'), t('Bunches of winged seeds hang from twigs.', 'Trsy křídlatých nažek visí z větviček.'), 62, 74, 40, 94),
+      part('opposite-branching', t('Opposite branching', 'Vstřícné větvení'), t('Buds and shoots sit in opposite pairs.', 'Pupeny a výhony sedí ve vstřícných párech.'), 68, 32, 89, 33),
+      part('bark', t('Bark', 'Borka'), t('Mature bark is pale grey and ridged.', 'Dospělá borka je světle šedá a rýhovaná.'), 87.5, 66, 80, 85),
     ],
   }),
   readyTree({
@@ -443,7 +438,7 @@ export const trees: Tree[] = [
     commonName: t('Scots Pine', 'Borovice lesní'),
     latinName: 'Pinus sylvestris',
     family: t('Pinaceae', 'borovicovité'),
-    image: '/twigs/scots-pine.png',
+    image: '/twigs/scots-pine.webp',
     shortDescription: t(
       'A native conifer with paired blue-green needles, orange upper bark, and small woody cones.',
       'Domácí jehličnan s modrozelenými jehlicemi po dvou, oranžovou horní borkou a drobnými dřevnatými šiškami.',
@@ -462,10 +457,10 @@ export const trees: Tree[] = [
       t('Small cones with woody scales', 'Drobné šišky s dřevnatými šupinami'),
     ],
     parts: [
-      part('paired-needles', t('Paired needles', 'Dvojice jehlic'), t('Blue-green needles grow in pairs.', 'Modrozelené jehlice vyrůstají po dvou.'), 62, 29, 72, 26, 66, 26),
-      part('cone', t('Cone', 'Šiška'), t('Small woody cones carry the seeds.', 'Drobné dřevnaté šišky nesou semena.'), 72, 57, 81, 56, 62, 58),
-      part('bud', t('Bud', 'Pupen'), t('Resinous buds sit at shoot tips.', 'Pryskyřičné pupeny sedí na koncích výhonů.'), 44, 36, 26, 35, 17, 37),
-      part('bark', t('Bark', 'Borka'), t('Upper bark is warm orange and flaky.', 'Horní borka je teple oranžová a šupinatá.'), 82, 84, 63, 82, 56, 82),
+      part('paired-needles', t('Paired needles', 'Dvojice jehlic'), t('Blue-green needles grow in pairs.', 'Modrozelené jehlice vyrůstají po dvou.'), 43.5, 25, 14, 13),
+      part('cone', t('Cone', 'Šiška'), t('Small woody cones carry the seeds.', 'Drobné dřevnaté šišky nesou semena.'), 70, 53, 89, 67),
+      part('bud', t('Bud', 'Pupen'), t('Resinous buds sit at shoot tips.', 'Pryskyřičné pupeny sedí na koncích výhonů.'), 65, 20, 90, 9),
+      part('bark', t('Bark', 'Borka'), t('Upper bark is warm orange and flaky.', 'Horní borka je teple oranžová a šupinatá.'), 82, 84, 62, 94),
     ],
   }),
   readyTree({
@@ -473,7 +468,7 @@ export const trees: Tree[] = [
     commonName: t('Yew', 'Tis červený'),
     latinName: 'Taxus baccata',
     family: t('Taxaceae', 'tisovité'),
-    image: '/twigs/yew.png',
+    image: '/twigs/yew.webp',
     shortDescription: t(
       'A dark evergreen with flat needles, reddish bark, and soft red arils around the seed.',
       'Tmavý stálezelený strom s plochými jehlicemi, načervenalou borkou a měkkými červenými míšky kolem semen.',
@@ -492,10 +487,10 @@ export const trees: Tree[] = [
       t('Red berry-like arils around seeds', 'Červené míšky podobné bobulím kolem semen'),
     ],
     parts: [
-      part('needles', t('Needles', 'Jehlice'), t('Flat dark needles line the shoot.', 'Ploché tmavé jehlice lemují výhon.'), 62, 29, 72, 26, 66, 26),
-      part('red-aril', t('Red aril', 'Červený míšek'), t('Soft red aril surrounds the seed.', 'Měkký červený míšek obklopuje semeno.'), 72, 57, 81, 56, 62, 58),
-      part('bud', t('Bud', 'Pupen'), t('Small buds sit among evergreen needles.', 'Drobné pupeny sedí mezi stálezelenými jehlicemi.'), 44, 36, 26, 35, 17, 37),
-      part('bark', t('Bark', 'Borka'), t('Reddish bark peels with age.', 'Načervenalá borka se věkem odlupuje.'), 82, 84, 63, 82, 56, 82),
+      part('needles', t('Needles', 'Jehlice'), t('Flat dark needles line the shoot.', 'Ploché tmavé jehlice lemují výhon.'), 15, 47, 12, 25),
+      part('red-aril', t('Red aril', 'Červený míšek'), t('Soft red aril surrounds the seed.', 'Měkký červený míšek obklopuje semeno.'), 52, 58.5, 86, 63),
+      part('bud', t('Bud', 'Pupen'), t('Small buds sit among evergreen needles.', 'Drobné pupeny sedí mezi stálezelenými jehlicemi.'), 72, 17, 91, 21),
+      part('bark', t('Bark', 'Borka'), t('Reddish bark peels with age.', 'Načervenalá borka se věkem odlupuje.'), 14, 84, 39, 91),
     ],
   }),
   readyTree({
@@ -503,7 +498,7 @@ export const trees: Tree[] = [
     commonName: t('Holly', 'Cesmína ostrolistá'),
     latinName: 'Ilex aquifolium',
     family: t('Aquifoliaceae', 'cesmínovité'),
-    image: '/twigs/holly.png',
+    image: '/twigs/holly.webp',
     shortDescription: t(
       'A glossy evergreen with prickly leaves, pale flowers, and bright red winter berries.',
       'Lesklý stálezelený strom s pichlavými listy, světlými květy a jasně červenými zimními plody.',
@@ -522,10 +517,10 @@ export const trees: Tree[] = [
       t('Red berries on female plants', 'Červené plody na samičích rostlinách'),
     ],
     parts: [
-      part('spiny-leaf', t('Spiny leaf', 'Pichlavý list'), t('Glossy leaves often have sharp spines.', 'Lesklé listy často nesou ostré trny.'), 62, 29, 72, 26, 66, 26),
-      part('berry-flower', t('Berry / flower', 'Plod / květ'), t('Pale flowers can become red berries.', 'Světlé květy se mohou změnit v červené plody.'), 72, 56, 81, 55, 62, 57),
-      part('bud', t('Bud', 'Pupen'), t('Tiny buds sit in the leaf axils.', 'Drobné pupeny sedí v úžlabí listů.'), 44, 37, 26, 36, 17, 38),
-      part('bark', t('Bark', 'Kůra'), t('Young bark is smooth and pale grey.', 'Mladá kůra je hladká a světle šedá.'), 82, 84, 63, 82, 56, 82),
+      part('spiny-leaf', t('Spiny leaf', 'Pichlavý list'), t('Glossy leaves often have sharp spines.', 'Lesklé listy často nesou ostré trny.'), 21, 25, 14, 9),
+      part('berry-flower', t('Berry / flower', 'Plod / květ'), t('Pale flowers can become red berries.', 'Světlé květy se mohou změnit v červené plody.'), 64, 59, 88, 52),
+      part('bud', t('Bud', 'Pupen'), t('Tiny buds sit in the leaf axils.', 'Drobné pupeny sedí v úžlabí listů.'), 80, 62, 89, 68),
+      part('bark', t('Bark', 'Kůra'), t('Young bark is smooth and pale grey.', 'Mladá kůra je hladká a světle šedá.'), 92, 81, 71, 90),
     ],
   }),
   readyTree({
@@ -533,7 +528,7 @@ export const trees: Tree[] = [
     commonName: t('Blackthorn', 'Trnka obecná'),
     latinName: 'Prunus spinosa',
     family: t('Rosaceae', 'růžovité'),
-    image: '/twigs/blackthorn.png',
+    image: '/twigs/blackthorn.webp',
     shortDescription: t(
       'A dense thorny tree of hedges, flowering white before leaf burst and later bearing dark sloes.',
       'Hustý trnitý strom živých plotů, který bíle kvete před rašením listů a později nese tmavé trnky.',
@@ -552,10 +547,10 @@ export const trees: Tree[] = [
       t('Blue-black sloes with a pale bloom', 'Modročerné trnky se světlým ojíněním'),
     ],
     parts: [
-      part('thorn', t('Thorn', 'Trn'), t('Long sharp thorns on dark twigs.', 'Dlouhé ostré trny na tmavých větvičkách.'), 43, 39, 25, 38, 16, 40),
-      part('blossom-sloe', t('Blossom / sloe', 'Květ / trnka'), t('White blossom becomes blue-black sloes.', 'Bílé květy se mění v modročerné trnky.'), 72, 56, 81, 55, 62, 57),
-      part('leaf', t('Leaf', 'List'), t('Small oval leaves follow the blossom.', 'Drobné oválné listy následují po květech.'), 62, 29, 72, 26, 66, 26),
-      part('dark-twig', t('Dark twig', 'Tmavá větvička'), t('Dark thorny twigs give blackthorn its name.', 'Tmavé trnité větvičky daly trnce jméno.'), 50, 48, 60, 47, 58, 47),
+      part('thorn', t('Thorn', 'Trn'), t('Long sharp thorns on dark twigs.', 'Dlouhé ostré trny na tmavých větvičkách.'), 81, 50, 88, 38),
+      part('blossom-sloe', t('Blossom / sloe', 'Květ / trnka'), t('White blossom becomes blue-black sloes.', 'Bílé květy se mění v modročerné trnky.'), 54, 66, 22, 64),
+      part('leaf', t('Leaf', 'List'), t('Small oval leaves follow the blossom.', 'Drobné oválné listy následují po květech.'), 22, 23, 12, 10),
+      part('dark-twig', t('Dark twig', 'Tmavá větvička'), t('Dark thorny twigs give blackthorn its name.', 'Tmavé trnité větvičky daly trnce jméno.'), 84.5, 73, 61, 90),
     ],
   }),
   readyTree({
@@ -563,7 +558,7 @@ export const trees: Tree[] = [
     commonName: t('Wild Cherry', 'Třešeň ptačí'),
     latinName: 'Prunus avium',
     family: t('Rosaceae', 'růžovité'),
-    image: '/twigs/wild-cherry.png',
+    image: '/twigs/wild-cherry.webp',
     shortDescription: t(
       'A graceful cherry with shining reddish bark, spring blossom, and small red to black fruits.',
       'Půvabná třešeň s lesklou načervenalou borkou, jarními květy a drobnými červenými až černými plody.',
@@ -582,10 +577,10 @@ export const trees: Tree[] = [
       t('Oval toothed leaves with glands on the stalk', 'Oválné pilovité listy se žlázkami na řapíku'),
     ],
     parts: [
-      part('blossom-cherry', t('Blossom / cherry', 'Květ / třešeň'), t('White blossom becomes small cherries.', 'Bílé květy se mění v drobné třešně.'), 72, 55, 81, 54, 62, 56),
-      part('serrated-leaf', t('Serrated leaf', 'Pilovitý list'), t('Oval leaf with fine serrations.', 'Oválný list s jemným pilovitým okrajem.'), 62, 29, 72, 26, 66, 26),
-      part('bud', t('Bud', 'Pupen'), t('Buds cluster on short shoots.', 'Pupeny se shlukují na krátkých výhonech.'), 43, 36, 25, 35, 16, 37),
-      part('bark-lenticels', t('Bark lenticels', 'Lenticely'), t('Glossy bark shows horizontal lenticels.', 'Lesklá borka má vodorovné lenticely.'), 91, 82, 62, 80, 56, 82),
+      part('blossom-cherry', t('Blossom / cherry', 'Květ / třešeň'), t('White blossom becomes small cherries.', 'Bílé květy se mění v drobné třešně.'), 54, 67, 42, 91),
+      part('serrated-leaf', t('Serrated leaf', 'Pilovitý list'), t('Oval leaf with fine serrations.', 'Oválný list s jemným pilovitým okrajem.'), 22, 30, 14, 11),
+      part('bud', t('Bud', 'Pupen'), t('Buds cluster on short shoots.', 'Pupeny se shlukují na krátkých výhonech.'), 42, 15, 57, 4.5),
+      part('bark-lenticels', t('Bark lenticels', 'Lenticely'), t('Glossy bark shows horizontal lenticels.', 'Lesklá borka má vodorovné lenticely.'), 82, 70, 90, 58),
     ],
   }),
   readyTree({
@@ -593,7 +588,7 @@ export const trees: Tree[] = [
     commonName: t('Lime', 'Lípa obecná'),
     latinName: 'Tilia × europaea',
     family: t('Malvaceae', 'slézovité'),
-    image: '/twigs/lime.png',
+    image: '/twigs/lime.webp',
     shortDescription: t(
       'A broad urban and estate tree with heart-shaped leaves, fragrant flowers, and pale leafy bracts.',
       'Široký městský a parkový strom se srdčitými listy, vonnými květy a světlými jazykovitými listeny.',
@@ -612,10 +607,10 @@ export const trees: Tree[] = [
       t('Papery bracts attached to fruit stalks', 'Papírovité listeny připojené ke stopkám plodů'),
     ],
     parts: [
-      part('heart-shaped-leaf', t('Heart-shaped leaf', 'Srdčitý list'), t('Heart-shaped leaf with fine teeth.', 'Srdčitý list s jemným zubatým okrajem.'), 62, 29, 72, 26, 66, 26),
-      part('bract', t('Bract', 'Listen'), t('Pale strap-like bract carries the fruits.', 'Světlý jazykovitý listen nese plody.'), 66, 49, 76, 48, 62, 49),
-      part('flowers-fruits', t('Flowers / fruits', 'Květy / plody'), t('Scented flowers become small round fruits.', 'Vonné květy se mění v drobné kulaté plody.'), 72, 57, 81, 56, 62, 58),
-      part('bud', t('Bud', 'Pupen'), t('Rounded red-brown buds alternate on twigs.', 'Zaoblené červenohnědé pupeny se střídají na větvičkách.'), 43, 36, 25, 35, 16, 37),
+      part('heart-shaped-leaf', t('Heart-shaped leaf', 'Srdčitý list'), t('Heart-shaped leaf with fine teeth.', 'Srdčitý list s jemným zubatým okrajem.'), 23, 40, 14, 14),
+      part('bract', t('Bract', 'Listen'), t('Pale strap-like bract carries the fruits.', 'Světlý jazykovitý listen nese plody.'), 75, 43, 90, 35),
+      part('flowers-fruits', t('Flowers / fruits', 'Květy / plody'), t('Scented flowers become small round fruits.', 'Vonné květy se mění v drobné kulaté plody.'), 61, 55, 89, 71),
+      part('bud', t('Bud', 'Pupen'), t('Rounded red-brown buds alternate on twigs.', 'Zaoblené červenohnědé pupeny se střídají na větvičkách.'), 32, 19, 32, 6),
     ],
   }),
   readyTree({
@@ -623,7 +618,7 @@ export const trees: Tree[] = [
     commonName: t('Sweet Chestnut', 'Kaštanovník jedlý'),
     latinName: 'Castanea sativa',
     family: t('Fagaceae', 'bukovité'),
-    image: '/twigs/sweet-chestnut.png',
+    image: '/twigs/sweet-chestnut.webp',
     shortDescription: t(
       'A stately tree with long toothed leaves, rope-like bark, catkins, and spiny nut cases.',
       'Impozantní strom s dlouhými zubatými listy, provazcovitou borkou, jehnědami a ostnitými obaly plodů.',
@@ -642,10 +637,10 @@ export const trees: Tree[] = [
       t('Very spiny husks around glossy nuts', 'Velmi ostnité obaly kolem lesklých ořechů'),
     ],
     parts: [
-      part('serrated-leaf', t('Serrated leaf', 'Zubatý list'), t('Long narrow leaf with strong teeth.', 'Dlouhý úzký list s výraznými zuby.'), 62, 29, 72, 26, 66, 26),
-      part('catkin', t('Catkin', 'Jehněda'), t('Creamy catkins hang in summer.', 'Krémové jehnědy visí v létě.'), 44, 37, 26, 36, 17, 38),
-      part('spiky-burr', t('Spiky burr', 'Ostnitý obal'), t('Spiky burrs hold the glossy nuts.', 'Ostnité obaly ukrývají lesklé plody.'), 72, 58, 81, 57, 62, 59),
-      part('bark', t('Bark', 'Borka'), t('Old bark becomes deeply rope-like.', 'Stará borka je hluboce provazcovitá.'), 82, 84, 63, 82, 56, 82),
+      part('serrated-leaf', t('Serrated leaf', 'Zubatý list'), t('Long narrow leaf with strong teeth.', 'Dlouhý úzký list s výraznými zuby.'), 36, 52, 12, 66),
+      part('catkin', t('Catkin', 'Jehněda'), t('Creamy catkins hang in summer.', 'Krémové jehnědy visí v létě.'), 41, 16.5, 17, 7),
+      part('spiky-burr', t('Spiky burr', 'Ostnitý obal'), t('Spiky burrs hold the glossy nuts.', 'Ostnité obaly ukrývají lesklé plody.'), 86, 57, 90, 71),
+      part('bark', t('Bark', 'Borka'), t('Old bark becomes deeply rope-like.', 'Stará borka je hluboce provazcovitá.'), 85, 78, 71, 91),
     ],
   }),
 ]

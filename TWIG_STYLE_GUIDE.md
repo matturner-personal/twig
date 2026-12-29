@@ -65,8 +65,8 @@ gradients.
 - Keep annotation text short enough to feel printed on the illustration rather
   than layered over it.
 - Provide useful `aria-label` text for each annotation group.
-- On mobile, keep visible markers delicate and simplify spacing before adding
-  heavier visual treatment.
+- On mobile, show only the feature name on the plate and put the longer notes in
+  the key directly beneath it.
 
 ## Coming Soon Plates
 
@@ -90,7 +90,7 @@ gradients.
 ## Future Tree Images
 
 - Add images under `public/twigs/`.
-- Reference them with absolute public paths such as `/twigs/example-tree.png`.
+- Reference them with absolute public paths such as `/twigs/example-tree.webp`.
 - Use percentage-based annotation coordinates so labels remain responsive.
 - Check every new plate on mobile before shipping; annotation collisions are
   easier to notice there.

@@ -7,48 +7,32 @@ interface AnnotationProps {
   language: Language
 }
 
+/** Visual only: the same text is available to screen readers in the plate key. */
 export function Annotation({ part, language }: AnnotationProps) {
-  const labelX = part.labelX
-  const labelY = part.labelY
-  const mobileLabelX = part.mobileLabelX ?? labelX
-  const mobileLabelY = part.mobileLabelY ?? labelY
-  const lineStartX = labelX + (labelX < part.x ? 8 : -8)
-  const lineStartY = labelY
-
   const style = {
     '--target-x': `${part.x}%`,
     '--target-y': `${part.y}%`,
-    '--label-x': `${labelX}%`,
-    '--label-y': `${labelY}%`,
-    '--mobile-label-x': `${mobileLabelX}%`,
-    '--mobile-label-y': `${mobileLabelY}%`,
+    '--label-x': `${part.labelX}%`,
+    '--label-y': `${part.labelY}%`,
   } as CSSProperties
 
   return (
-    <div
-      className="annotation"
-      style={style}
-      aria-label={`${getText(part.label, language)}: ${getText(
-        part.shortDescription,
-        language,
-      )}`}
-    >
+    <div className="annotation" style={style}>
       <svg
         className="annotation__line"
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        aria-hidden="true"
         focusable="false"
       >
         <line
-          x1={lineStartX}
-          y1={lineStartY}
+          x1={part.labelX}
+          y1={part.labelY}
           x2={part.x}
           y2={part.y}
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <span className="annotation__target" aria-hidden="true" />
+      <span className="annotation__target" />
       <span className="annotation__label">
         <strong>{getText(part.label, language)}</strong>
         <span>{getText(part.shortDescription, language)}</span>

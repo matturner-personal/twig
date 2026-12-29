@@ -104,7 +104,7 @@ h2,
 }
 
 .tagline,
-.record-count,
+.tree-picker,
 .site-footer span,
 .section-label,
 .stage-actions,
@@ -116,8 +116,47 @@ h2,
 }
 
 .tagline,
-.record-count {
-  color: rgb(111 103 90 / 84%);
+.tree-picker {
+  color: var(--muted-ink);
+}
+
+.tree-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.tree-picker::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-top: -4px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.tree-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+  /* 16px stops iOS zooming in when the picker opens. */
+  font-size: 16px;
+}
+
+.tree-picker:hover {
+  color: var(--ink);
+}
+
+.tree-picker:focus-within {
+  outline: 1px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 .header-tools {
@@ -131,13 +170,13 @@ h2,
 .language-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 0;
   color: var(--muted-ink);
 }
 
 .language-toggle button {
-  min-width: 28px;
-  min-height: 30px;
+  min-width: 40px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   border-bottom: 1px solid transparent;
@@ -200,6 +239,7 @@ h2 {
     'heading'
     'stage'
     'actions'
+    'key'
     'info';
   gap: 20px;
 }
@@ -215,26 +255,27 @@ h2 {
 
 .twig-stage__plate {
   position: relative;
-  width: calc(100% + 52px);
-  margin-left: -52px;
-  overflow: visible;
+  width: calc(100% + 36px);
+  margin-inline: -18px;
   line-height: 0;
 }
 
+/* Plates are exported on white, so multiply prints them straight onto the paper. */
 .twig-stage__image {
   display: block;
   width: 100%;
   height: auto;
-  filter: saturate(0.92) contrast(1.01) brightness(1.045);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    #000 7%,
-    #000 100%
-  );
-  mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 100%);
   mix-blend-mode: multiply;
-  opacity: 0.95;
+}
+
+.twig-stage__image,
+.annotation-layer {
+  opacity: 0;
+}
+
+.is-ready > .twig-stage__image,
+.is-ready > .annotation-layer {
+  opacity: 1;
 }
 
 .annotation-layer,
@@ -248,18 +289,13 @@ h2 {
   pointer-events: none;
 }
 
-.annotation {
-  z-index: 2;
-}
-
 .annotation__line {
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 
 .annotation__line line {
-  stroke: rgb(32 31 27 / 40%);
+  stroke: rgb(32 31 27 / 52%);
   stroke-width: 0.75;
 }
 
@@ -267,49 +303,74 @@ h2 {
   position: absolute;
   left: var(--target-x);
   top: var(--target-y);
-  width: 8px;
-  height: 8px;
-  border: 1px solid rgb(32 31 27 / 74%);
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgb(32 31 27 / 82%);
   border-radius: 999px;
-  background: rgb(250 246 237 / 72%);
-  box-shadow: 0 0 0 3px rgb(250 246 237 / 36%);
+  background: rgb(250 246 237 / 80%);
   transform: translate(-50%, -50%);
 }
 
 .annotation__label {
   position: absolute;
-  left: var(--label-x);
+  left: clamp(50px, var(--label-x), calc(100% - 50px));
   top: var(--label-y);
-  display: block;
-  width: clamp(104px, 15vw, 158px);
-  padding: 2px 3px 3px;
-  color: rgb(32 31 27 / 88%);
-  background: rgb(250 246 237 / 62%);
-  border-radius: 2px;
+  width: max-content;
+  max-width: 96px;
+  padding: 2px 5px;
+  color: var(--ink);
+  background: rgb(249 245 236 / 90%);
+  border-radius: 3px;
   line-height: 1.16;
-  text-shadow:
-    0 1px 0 rgb(250 246 237 / 92%),
-    1px 0 0 rgb(250 246 237 / 84%),
-    -1px 0 0 rgb(250 246 237 / 84%);
+  text-align: center;
   transform: translate(-50%, -50%);
 }
 
-.annotation__label strong,
-.annotation__label span {
-  display: block;
-}
-
 .annotation__label strong {
-  font-size: 0.68rem;
+  display: block;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.055em;
   text-transform: uppercase;
 }
 
-.annotation__label span {
+/* Phones show names on the plate and the full notes in the key below it. */
+.annotation__label > span {
+  display: none;
   margin-top: 2px;
   color: var(--muted-ink);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
+}
+
+.plate-key {
+  grid-area: key;
+  padding-top: 17px;
+  border-top: 1px solid var(--rule);
+}
+
+.plate-key .section-label {
+  margin-bottom: 10px;
+}
+
+.plate-key dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.plate-key dl > div {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr;
+  gap: 12px;
+}
+
+.plate-key dt {
+  font-family: var(--serif);
+}
+
+.plate-key dd {
+  margin: 0;
+  color: var(--muted-ink);
 }
 
 .stage-note {
@@ -540,6 +601,11 @@ h2 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .twig-stage__image,
+  .annotation-layer {
+    transition: opacity 220ms ease;
+  }
+
   .language-toggle button,
   .shuffle-button {
     transition:
@@ -570,7 +636,7 @@ h2 {
   .header-tools {
     flex-direction: column;
     align-items: flex-end;
-    gap: 4px;
+    gap: 0;
   }
 
   h1 {
@@ -584,24 +650,6 @@ h2 {
 
   .twig-layout {
     gap: 16px;
-  }
-
-  .annotation__label {
-    width: 94px;
-    background: rgb(250 246 237 / 68%);
-  }
-
-  .annotation__label strong {
-    font-size: 0.58rem;
-  }
-
-  .annotation__label span {
-    font-size: 0.58rem;
-    line-height: 1.1;
-  }
-
-  .annotation__line line {
-    stroke-width: 0.65;
   }
 
   .stage-actions span {
@@ -620,8 +668,46 @@ h2 {
   }
 
   .twig-stage__plate {
-    width: calc(100% + 62px);
-    margin-left: -62px;
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .twig-stage__image {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 5%,
+      #000 95%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 5%,
+      #000 95%,
+      transparent
+    );
+  }
+
+  .annotation__label {
+    left: var(--label-x);
+    max-width: 148px;
+  }
+
+  .annotation__label > span {
+    display: block;
+  }
+
+  /* Still read by screen readers, but visually the notes are on the plate. */
+  .plate-key {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
@@ -677,11 +763,6 @@ h2 {
 
   .twig-stage {
     width: 100%;
-  }
-
-  .twig-stage__plate {
-    width: 100%;
-    margin-left: -14px;
   }
 
   .tree-info {

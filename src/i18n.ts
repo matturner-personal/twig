@@ -7,7 +7,9 @@ export const languages: Language[] = ['en', 'cz']
 export const uiText = {
   en: {
     tagline: 'one tree at a time',
-    fieldNotes: 'field notes',
+    allTrees: 'All trees',
+    chooseTree: 'Choose a tree',
+    onThePlate: 'On the plate',
     anotherTree: 'Another tree',
     currentFieldNote: 'Field note',
     fieldNote: 'Field note',
@@ -24,7 +26,9 @@ export const uiText = {
   },
   cz: {
     tagline: 'jeden strom po druhém',
-    fieldNotes: 'poznámek v herbáři',
+    allTrees: 'Všechny stromy',
+    chooseTree: 'Vyberte strom',
+    onThePlate: 'Na obrázku',
     anotherTree: 'Jiný strom',
     currentFieldNote: 'Poznámka',
     fieldNote: 'Terénní poznámka',

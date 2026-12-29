@@ -12,7 +12,7 @@ export function TreeInfo({ tree, language }: TreeInfoProps) {
   return (
     <aside
       className="tree-info"
-      aria-label={`${getText(tree.commonName, language)} field notes`}
+      aria-label={`${getText(tree.commonName, language)}: ${labels.fieldNote}`}
     >
       <section className="printed-note field-note">
         <p className="section-label">{labels.fieldNote}</p>

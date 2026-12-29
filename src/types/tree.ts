@@ -15,8 +15,6 @@ export interface TreePart {
   y: number
   labelX: number
   labelY: number
-  mobileLabelX?: number
-  mobileLabelY?: number
 }
 
 export interface Tree {

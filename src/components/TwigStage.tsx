@@ -1,21 +1,28 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Annotation } from './Annotation'
 import { ComingSoonTwig } from './ComingSoonTwig'
 import { getText, uiText } from '../i18n'
+import {
+  getPlateSrcSet,
+  plateHeight,
+  plateSizes,
+  plateWidth,
+} from '../images'
 import type { Language, Tree } from '../types/tree'
 
 interface TwigStageProps {
   tree: Tree
   language: Language
+  onReady: () => void
 }
 
-export function TwigStage({ tree, language }: TwigStageProps) {
-  const [imageFailed, setImageFailed] = useState(false)
-  const hasImage = tree.imageReady && tree.image.length > 0 && !imageFailed
+type ImageState = 'loading' | 'ready' | 'failed'
 
-  useEffect(() => {
-    setImageFailed(false)
-  }, [tree.image])
+/** Render with `key={tree.id}` so each tree starts with a fresh image state. */
+export function TwigStage({ tree, language, onReady }: TwigStageProps) {
+  const [imageState, setImageState] = useState<ImageState>('loading')
+  const hasImage =
+    tree.imageReady && tree.image.length > 0 && imageState !== 'failed'
 
   if (!hasImage) {
     return (
@@ -27,22 +34,23 @@ export function TwigStage({ tree, language }: TwigStageProps) {
 
   return (
     <figure className="twig-stage">
-      <div className="twig-stage__plate">
+      <div className={`twig-stage__plate is-${imageState}`}>
         <img
           src={tree.image}
-          alt={
-            tree.altText
-              ? getText(tree.altText, language)
-              : `Botanical illustration of ${getText(
-                  tree.commonName,
-                  language,
-                )} twig details.`
-          }
+          srcSet={getPlateSrcSet(tree.image)}
+          sizes={plateSizes}
+          width={plateWidth}
+          height={plateHeight}
+          alt={getText(tree.altText ?? tree.commonName, language)}
           className="twig-stage__image"
-          decoding="async"
-          onError={() => setImageFailed(true)}
+          fetchPriority="high"
+          onLoad={() => {
+            setImageState('ready')
+            onReady()
+          }}
+          onError={() => setImageState('failed')}
         />
-        <div className="annotation-layer" aria-label="Illustration annotations">
+        <div className="annotation-layer" aria-hidden="true">
           {tree.parts.map((part) => (
             <Annotation key={part.id} part={part} language={language} />
           ))}
