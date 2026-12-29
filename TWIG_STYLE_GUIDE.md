@@ -39,8 +39,8 @@ gradients.
 - The illustration is the hero. Interface elements must feel secondary.
 - Prefer whitespace, type, indentation, and fine rules over boxes.
 - Avoid dashboard grids and card stacks.
-- On mobile, keep a single-column page with the plate title, illustration,
-  action, and printed notes flowing naturally.
+- On mobile, each tab (Picture, Notes, Trees, Quiz) fills one screen without
+  scrolling, with Shuffle in the middle of a fixed bottom bar.
 - On desktop, use an editorial field-guide layout with the image large and
   slightly left-biased, and notes as a quiet companion.
 

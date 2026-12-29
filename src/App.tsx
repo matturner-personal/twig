@@ -1,8 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { BottomBar } from './components/BottomBar'
 import { LanguageToggle } from './components/LanguageToggle'
 import { MadeByMatFooter } from './components/MadeByMatFooter'
+import { PhonePicture } from './components/PhonePicture'
 import { PlateKey } from './components/PlateKey'
+import { Quiz } from './components/Quiz'
 import { ShuffleButton } from './components/ShuffleButton'
 import { TreeInfo } from './components/TreeInfo'
 import { TreeList } from './components/TreeList'
@@ -16,7 +18,10 @@ import {
   uiText,
 } from './i18n'
 import { preloadPlate } from './images'
+import { openRoute, parseRoute } from './route'
+import { shuffle } from './shuffle'
 import type { Language } from './types/tree'
+import { useIsPhone } from './useIsPhone'
 
 const getInitialLanguage = (): Language => {
   try {
@@ -32,49 +37,20 @@ const getInitialLanguage = (): Language => {
   return navigator.language.toLowerCase().startsWith('cs') ? 'cz' : 'en'
 }
 
-/** The tree lives in the URL, so refresh, Back and shared links all work. */
-const getTreeIdFromUrl = () => {
-  const id = window.location.hash.slice(1)
-
-  return trees.some((tree) => tree.id === id) ? id : (trees[0]?.id ?? '')
-}
-
-/** `#trees` is the page of all trees; anything else shows a single tree. */
-const listHash = 'trees'
-const isListUrl = () => window.location.hash.slice(1) === listHash
-
-const shuffle = (ids: string[]) => {
-  const result = [...ids]
-
-  for (let index = result.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1))
-    ;[result[index], result[other]] = [result[other], result[index]]
-  }
-
-  return result
-}
-
-const showNotes = () => {
-  const reduceMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches
-
-  document
-    .querySelector('.plate-key')
-    ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
-}
+const createQueue = (currentId: string) =>
+  shuffle(trees.map((tree) => tree.id).filter((id) => id !== currentId))
 
 function App() {
-  const [treeId, setTreeId] = useState(getTreeIdFromUrl)
-  const [isListOpen, setIsListOpen] = useState(isListUrl)
+  const [{ view, treeId }, setPage] = useState(() => {
+    const route = parseRoute(window.location.hash)
+
+    return { view: route.view, treeId: route.treeId ?? trees[0]?.id ?? '' }
+  })
   const [language, setLanguage] = useState<Language>(getInitialLanguage)
   // Trees still to come; every tree is shown once before any repeats.
-  const [queue, setQueue] = useState(() =>
-    shuffle(trees.map((tree) => tree.id).filter((id) => id !== treeId)),
-  )
-  const shownPage = useRef('')
-  const listScroll = useRef(0)
-  const scrollToNotes = useRef(false)
+  const [queue, setQueue] = useState(() => createQueue(treeId))
+  const isPhone = useIsPhone()
+  const isListOpen = view === 'trees'
 
   const currentIndex = trees.findIndex((tree) => tree.id === treeId)
   const currentTree = trees[currentIndex] ?? null
@@ -103,22 +79,18 @@ function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      setIsListOpen(isListUrl())
+      const route = parseRoute(window.location.hash)
+      const id = route.treeId
 
-      if (isListUrl()) {
-        return
+      setPage((current) => ({ view: route.view, treeId: id ?? current.treeId }))
+
+      if (id) {
+        setQueue((current) => {
+          const remaining = current.filter((queuedId) => queuedId !== id)
+
+          return remaining.length > 0 ? remaining : createQueue(id)
+        })
       }
-
-      const id = getTreeIdFromUrl()
-
-      setTreeId(id)
-      setQueue((current) => {
-        const remaining = current.filter((queuedId) => queuedId !== id)
-
-        return remaining.length > 0
-          ? remaining
-          : shuffle(trees.map((tree) => tree.id).filter((other) => other !== id))
-      })
     }
 
     window.addEventListener('hashchange', handleHashChange)
@@ -126,35 +98,10 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
-  // A tree opens at its name. The list opens where it was left.
+  // Each page starts at its top, not wherever the last one was scrolled to.
   useLayoutEffect(() => {
-    const page = isListOpen ? listHash : treeId
-
-    if (shownPage.current && shownPage.current !== page) {
-      window.scrollTo(0, isListOpen ? listScroll.current : 0)
-    }
-
-    shownPage.current = page
-
-    if (scrollToNotes.current && !isListOpen) {
-      scrollToNotes.current = false
-      showNotes()
-    }
-  }, [isListOpen, treeId])
-
-  useEffect(() => {
-    if (!isListOpen) {
-      return
-    }
-
-    const rememberScroll = () => {
-      listScroll.current = window.scrollY
-    }
-
-    window.addEventListener('scroll', rememberScroll, { passive: true })
-
-    return () => window.removeEventListener('scroll', rememberScroll)
-  }, [isListOpen])
+    window.scrollTo(0, 0)
+  }, [view, treeId])
 
   if (!currentTree) {
     return (
@@ -165,17 +112,57 @@ function App() {
     )
   }
 
-  const openTree = (id: string) => {
-    window.location.hash = id
-  }
+  const openTree = (id: string) => openRoute('picture', id)
+  const preloadNext = () => nextTree && preloadPlate(nextTree)
 
-  const openNotes = () => {
-    if (isListOpen) {
-      scrollToNotes.current = true
-      openTree(treeId)
-    } else {
-      showNotes()
-    }
+  if (isPhone) {
+    const name = getText(currentTree.commonName, language)
+
+    return (
+      <div className="phone">
+        <div className="phone-tools">
+          <LanguageToggle language={language} onChange={setLanguage} />
+        </div>
+        {/* Kept mounted so the score survives a look at another tab. */}
+        <div className="phone-page" hidden={view !== 'quiz'}>
+          <Quiz language={language} onOpenTree={(id) => openRoute('notes', id)} />
+        </div>
+        {view === 'trees' ? (
+          <TreeList trees={trees} language={language} />
+        ) : null}
+        {view === 'picture' || view === 'notes' ? (
+          <main className="phone-main">
+            <div className="phone-heading">
+              <h1>{name}</h1>
+              <p className="latin-name">
+                <i lang="la">{currentTree.latinName}</i>
+              </p>
+            </div>
+            {view === 'picture' ? (
+              <PhonePicture
+                key={currentTree.id}
+                tree={currentTree}
+                language={language}
+                onReady={preloadNext}
+              />
+            ) : (
+              <div className="phone-scroll" key={currentTree.id}>
+                <TreeInfo tree={currentTree} language={language} />
+              </div>
+            )}
+          </main>
+        ) : null}
+        <BottomBar
+          language={language}
+          view={view}
+          onOpen={(nextView) => openRoute(nextView, currentTree.id)}
+          onShuffle={() =>
+            nextTree &&
+            openRoute(view === 'notes' ? 'notes' : 'picture', nextTree.id)
+          }
+        />
+      </div>
+    )
   }
 
   return (
@@ -212,7 +199,7 @@ function App() {
               key={currentTree.id}
               tree={currentTree}
               language={language}
-              onReady={() => nextTree && preloadPlate(nextTree)}
+              onReady={preloadNext}
             />
           </section>
 
@@ -234,14 +221,6 @@ function App() {
       )}
 
       <MadeByMatFooter language={language} />
-
-      <BottomBar
-        language={language}
-        isListOpen={isListOpen}
-        onOpenList={() => openTree(listHash)}
-        onShuffle={() => nextTree && openTree(nextTree.id)}
-        onOpenNotes={openNotes}
-      />
     </div>
   )
 }
