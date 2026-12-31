@@ -17,11 +17,12 @@ export function VisitNote({ language }: VisitNoteProps) {
   }
 
   return (
-    <p className="visit-note">
+    <details className="visit-note">
+      <summary>{labels.title}</summary>
       {labels.note}{' '}
       <button type="button" onClick={change}>
         {leftOut ? labels.countAgain : labels.leaveOut}
       </button>
-    </p>
+    </details>
   )
 }

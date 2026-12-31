@@ -27,6 +27,7 @@ export const uiText = {
       imageAlt: 'Illustration of the tree to name',
     },
     visits: {
+      title: 'Privacy',
       note: 'Visits are counted, without cookies or names.',
       leaveOut: 'Leave me out',
       countAgain: 'You’re left out. Count me again',
@@ -67,6 +68,7 @@ export const uiText = {
       imageAlt: 'Ilustrace stromu k určení',
     },
     visits: {
+      title: 'Soukromí',
       note: 'Počítáme návštěvy, bez cookies a bez jmen.',
       leaveOut: 'Mě nepočítat',
       countAgain: 'Vás nepočítáme. Zase počítat',
