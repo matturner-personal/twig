@@ -1,6 +1,7 @@
 import { getText, uiText } from '../i18n'
 import { getThumbnail } from '../images'
 import type { Language, Tree } from '../types/tree'
+import { VisitNote } from './VisitNote'
 
 interface TreeListProps {
   trees: Tree[]
@@ -36,6 +37,7 @@ export function TreeList({ trees, language }: TreeListProps) {
           </li>
         ))}
       </ul>
+      <VisitNote language={language} />
     </main>
   )
 }

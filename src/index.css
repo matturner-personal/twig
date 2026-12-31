@@ -779,7 +779,7 @@ h2 {
   }
 
   .phone .tree-list ul {
-    flex: 1;
+    flex: 1 0 auto;
     grid-template-columns: repeat(4, 1fr);
     grid-template-rows: repeat(5, minmax(88px, 1fr));
     gap: 4px 6px;
@@ -1422,4 +1422,30 @@ h2 {
   .tree-info {
     line-height: 1.4;
   }
+}
+
+.visit-note {
+  margin: 28px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.phone .visit-note {
+  flex: none;
+  margin: -10px 20px 16px;
+  font-size: 0.8125rem;
+}
+
+.visit-note button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
 }

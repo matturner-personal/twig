@@ -26,6 +26,11 @@ export const uiText = {
       next: 'Next one',
       imageAlt: 'Illustration of the tree to name',
     },
+    visits: {
+      note: 'Visits are counted, without cookies or names.',
+      leaveOut: 'Leave me out',
+      countAgain: 'You’re left out. Count me again',
+    },
     treePage: 'This tree',
     onThePlate: 'On the plate',
     fieldNote: 'Field note',
@@ -60,6 +65,11 @@ export const uiText = {
       learnMore: 'O tomto stromu',
       next: 'Další otázka',
       imageAlt: 'Ilustrace stromu k určení',
+    },
+    visits: {
+      note: 'Počítáme návštěvy, bez cookies a bez jmen.',
+      leaveOut: 'Mě nepočítat',
+      countAgain: 'Vás nepočítáme. Zase počítat',
     },
     treePage: 'Tento strom',
     onThePlate: 'Na obrázku',

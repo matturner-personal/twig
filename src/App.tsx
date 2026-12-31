@@ -21,6 +21,7 @@ import { openRoute, parseRoute, type View } from './route'
 import { shuffle } from './shuffle'
 import type { Language } from './types/tree'
 import { useIsCompact } from './useIsCompact'
+import { countPage } from './visits'
 
 const getInitialLanguage = (): Language => {
   try {
@@ -95,6 +96,21 @@ function App() {
 
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
+
+  // Counted by page and tree, always under the English name.
+  useEffect(() => {
+    const tree = trees.find(({ id }) => id === treeId)
+    const name = tree ? getText(tree.commonName, 'en') : 'Twig'
+
+    if (view === 'trees' || view === 'quiz') {
+      countPage(view, view === 'quiz' ? 'Twig: Quiz' : 'Twig: All trees')
+    } else {
+      countPage(
+        view === 'notes' ? `${treeId}/notes` : treeId,
+        view === 'notes' ? `Twig: ${name}, notes` : `Twig: ${name}`,
+      )
+    }
+  }, [view, treeId])
 
   // Each page starts at its top, not wherever the last one was scrolled to.
   useLayoutEffect(() => {
