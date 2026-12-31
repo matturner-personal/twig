@@ -1,30 +1,48 @@
 # Twig
 
-Twig is a minimalist botanical field guide app for learning trees one twig at a
-time.
+A field guide to twenty trees, learned one twig at a time.
 
-All 20 trees have a finished plate, in English and Czech. Each tree has its own
-link (for example `/#hazel`).
+**[Open the app](https://twig-sepia.vercel.app)** · [Read how it was made](https://matturner-personal.github.io/#twig)
 
-## Adding or replacing a plate
+<p>
+  <img src="docs/screens/1.webp" alt="Hazel, labelled" width="240">
+  <img src="docs/screens/2.webp" alt="Field notes" width="240">
+  <img src="docs/screens/3.webp" alt="All twenty trees" width="240">
+</p>
 
-Export three WebP files into `public/twigs/`: `name.webp` (1122 × 1402),
-`name-720.webp` (720 × 900) and `name-thumb.webp` (288 × 360). Use a white background, because the page prints
-plates onto its paper with a multiply blend. Give a replacement a new file name,
-since plates are cached by browsers for 30 days.
+## What it does
 
-Label positions in `src/data/trees.ts` are percentages of the plate:
-`x, y` is the ring on the feature, `labelX, labelY` the centre of the label.
+- One picture fills the screen, with the leaf, bud and fruit labelled
+- Short field notes, an index of all twenty trees, and a quiz
+- English and Czech
+- A link for each tree, such as `/#hazel`
 
-## Run locally
+## Run it
 
-```sh
+```bash
 npm install
 npm run dev
 ```
 
-## Build
+`npm run build` makes the version that goes online.
 
-```sh
-npm run build
-```
+## Add or replace a picture
+
+1. Export three WebP files into `public/twigs/`: `name.webp` (1122 × 1402), `name-720.webp` (720 × 900) and `name-thumb.webp` (288 × 360).
+2. Use a white background. The page prints pictures onto its paper with a multiply blend.
+3. Give a replacement a new file name, because browsers keep pictures for 30 days.
+4. Set the labels in `src/data/trees.ts`. They are percentages of the picture: `x, y` is the ring, and `labelX, labelY` is the middle of the label.
+
+## How it's built
+
+React, TypeScript and Vite.
+
+| Where | What |
+|---|---|
+| `src/data/trees.ts` | The trees, their notes and where each label sits |
+| `public/twigs/` | The pictures |
+| `docs/style-guide.md` | How Twig looks and why |
+
+---
+
+Part of [Made by Mat](https://matturner-personal.github.io), nine small apps made at home.
