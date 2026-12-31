@@ -2,7 +2,7 @@
 
 A field guide to twenty trees, learned one twig at a time.
 
-**[Open the app](https://twig-sepia.vercel.app)** · [Read how it was made](https://matturner-personal.github.io/#twig)
+**[Open the app](https://twig-madebymat.vercel.app)** · [Read how it was made](https://matturner-personal.github.io/#twig)
 
 <p>
   <img src="docs/screens/1.webp" alt="Hazel, labelled" width="240">
